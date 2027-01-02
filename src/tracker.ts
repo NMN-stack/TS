@@ -68,6 +68,19 @@ async function askForExpense() {
 
     const name = await terminal.question("What did you buy? ");
     console.log("You bought " + name);
+    const amountText = await terminal.question("How much did it cost? ");
+    const amount = Number(amountText);
+    console.log("It cost " + amount);
+    const category = await terminal.question("What category is it? (food, transportation, data) ");
+    console.log("It is in the " + category + " category");
+
+    //only add if the price and category make sense
+    if (amount > 0 && (category === "food" || category === "transportation" || category === "data")) {
+        addExpense(expense, { name: name, amount: amount, category: category as Expense["category"] });
+        console.log("New Total Expenses: " + calculateTotalExpenses(expense));
+    } else {
+        console.log("Invalid expense details. Please check the price and category.");
+    }
     terminal.close();
 }
 
