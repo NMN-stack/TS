@@ -1,54 +1,104 @@
-# TS
-# TypeScript Fundamentals
+# Expense Tracker
 
-A small TypeScript example covering core language features, including variables,
-functions, arrays, tuples, enums, objects, type aliases, unions, intersections,
-literal types, nullable values, and optional chaining.
+A command-line expense tracker written in TypeScript. `src/tracker.ts` loads saved expenses, accepts a new expense through the terminal, categorizes it, updates the total, and warns when the configured budget is close to or over the limit.
 
-## Prerequisites
+## Features
 
-- [Node.js](https://nodejs.org/) and npm
-- TypeScript and Node.js type support
+- Loads expenses from `expenses.json` when the file exists
+- Adds expenses with a name, amount, and category
+- Supports `food`, `transportation`, and `data` categories
+- Calculates the total and category totals
+- Saves valid expenses back to `expenses.json`
+- Shows remaining budget at 80% usage and when the budget is exceeded
 
-Install the required packages locally:
+## Requirements
+
+- Node.js
+- npm
+- TypeScript
+- Node.js type definitions
+
+Install the development dependencies:
 
 ```bash
-npm install --save-dev typescript @types/node
+npm install
+npm install --save-dev typescript
 ```
 
 ## Build
 
-Compile the source using the repository's `tsconfig.json`:
+Compile the TypeScript source from the repository root:
 
 ```bash
 npx tsc
 ```
 
-The compiler writes JavaScript, source maps, and declaration files to `dist/`.
+This compiles `src/tracker.ts` into `dist/tracker.js` using `tsconfig.json`.
 
 ## Run
 
-Run the compiled program with Node.js:
+Start the tracker with Node.js:
 
 ```bash
-node dist/hello.js
+node dist/tracker.js
 ```
+
+The program prints the current totals, then asks:
+
+```text
+What did you buy?
+How much did it cost?
+What category is it? (food, transportation, data)
+```
+
+Example:
+
+```text
+What did you buy? Lunch
+How much did it cost? 20.50
+What category is it? (food, transportation, data) food
+```
+
+An expense is accepted only when its amount is greater than zero and its category is one of the supported values. If accepted, it is appended to the expense list and written to `expenses.json` in the current working directory.
+
+## Budget
+
+The monthly budget is currently set in `src/tracker.ts`:
+
+```typescript
+const budget: number = 15000;
+```
+
+Change this value to use a different monthly budget. The tracker reports:
+
+- `Over budget` when spending is above the budget
+- `Over 80% used` when spending reaches at least 80% of the budget
+- `Left` when spending is below 80% of the budget
+
+## Data format
+
+Expenses are stored as a JSON array:
+
+```json
+[
+  {
+    "name": "Lunch",
+    "amount": 20.5,
+    "category": "food"
+  }
+]
+```
+
+If `expenses.json` does not exist, the tracker starts with an empty expense list.
 
 ## Project structure
 
 ```text
 src/
-  hello.ts       TypeScript examples
+  tracker.ts       Expense tracker implementation
+  hello.ts         Other TypeScript examples
 dist/
-  hello.js       Compiled JavaScript
-  hello.d.ts     Generated declaration file
-tsconfig.json    Strict TypeScript compiler configuration
-.vscode/
-  launch.json    VS Code Node.js debugging configuration
+  tracker.js       Compiled tracker program
+tsconfig.json      Strict TypeScript compiler configuration
+expenses.json      Created after the first valid expense
 ```
-
-## VS Code
-
-Open this repository in VS Code and use **Run and Debug** with the
-`Launch Program` configuration. The configuration builds the project with
-`tsconfig.json` before starting the Node.js debugger.
