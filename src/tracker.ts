@@ -7,23 +7,7 @@ type Expense = {
     category: "food" | "transportation" | "data";
 }
 
-let expense: Expense[] = [
-    {
-        name: "Lunch",
-        amount: 15.50,
-        category: "food"
-    },
-    {
-        name: "Bus Ticket",
-        amount: 2.50,
-        category: "transportation"
-    },
-    {
-        name: "Data Plan",
-        amount: 10.00,
-        category: "data"
-    }
-]
+let expense: Expense[] = []
 
 // if a saved file exists, use it instead of the sample list
 if (fs.existsSync("expenses.json")) {
@@ -65,6 +49,7 @@ console.log("Transportation: " + getTotalByCategory(expense, "transportation"));
 console.log("Data: " + getTotalByCategory(expense, "data")); // Output: 10.00
 
 // Asks one question and waits for the answer
+const budget: number = 15000; // change to your monthly budget
 async function askForExpense() {
     const terminal = readline.createInterface({
         input: process.stdin,
@@ -84,10 +69,19 @@ async function askForExpense() {
         addExpense(expense, { name: name, amount: amount, category: category as Expense["category"] });
         fs.writeFileSync("expenses.json", JSON.stringify(expense, null, 2));
         console.log("New Total Expenses: " + calculateTotalExpenses(expense));
+        const spent: number = calculateTotalExpenses(expense);
+            if (spent > budget) {
+                console.log("🚨 Over budget by " + (spent - budget));
+            } else if (spent >= budget * 0.8) {
+                console.log("⚠️ Over 80% used. Left: " + (budget - spent));
+            } else {
+                console.log("✅ Left: " + (budget - spent));
+            }
     } else {
         console.log("Invalid expense details. Please check the price and category.");
     }
     terminal.close();
+
 }
 
 askForExpense();
