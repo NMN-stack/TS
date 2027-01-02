@@ -46,7 +46,13 @@ function getTotalByCategory(list : Expense[], category : Expense["category"]): n
     return total;
 }
 
-console.log(calculateTotalExpenses(expense)); // Output: 28.00
-console.log(getTotalByCategory(expense, "food")); // Output: 15.50
-console.log(getTotalByCategory(expense, "transportation")); // Output: 2.50
-console.log(getTotalByCategory(expense, "data")); // Output: 10.00
+//Puts new expenses at the end of the list
+function addExpense(list: Expense[], newExpense: Expense): void {
+    list.push(newExpense);
+}
+addExpense(expense, { name: "snacks", amount: 5.00, category: "food" });
+
+console.log("New Total Expenses: " + calculateTotalExpenses(expense)); // Output: 33.00
+console.log("Food: " + getTotalByCategory(expense, "food")); // Output: 20.50
+console.log("Transportation: " + getTotalByCategory(expense, "transportation")); // Output: 2.50
+console.log("Data: " + getTotalByCategory(expense, "data")); // Output: 10.00
