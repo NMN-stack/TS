@@ -1,3 +1,5 @@
+import * as readline from "node:readline/promises";
+
 type Expense = {
     name: string;
     amount: number;
@@ -56,3 +58,17 @@ console.log("New Total Expenses: " + calculateTotalExpenses(expense)); // Output
 console.log("Food: " + getTotalByCategory(expense, "food")); // Output: 20.50
 console.log("Transportation: " + getTotalByCategory(expense, "transportation")); // Output: 2.50
 console.log("Data: " + getTotalByCategory(expense, "data")); // Output: 10.00
+
+// Asks one question and waits for the answer
+async function askForExpense() {
+    const terminal = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout,
+    });
+
+    const name = await terminal.question("What did you buy? ");
+    console.log("You bought " + name);
+    terminal.close();
+}
+
+askForExpense();

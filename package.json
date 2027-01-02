@@ -1,0 +1,24 @@
+{
+  "name": "typescript",
+  "version": "1.0.0",
+  "description": "A small TypeScript example covering core language features, including variables,\r functions, arrays, tuples, enums, objects, type aliases, unions, intersections,\r literal types, nullable values, and optional chaining.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NMN-stack/TS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/NMN-stack/TS/issues"
+  },
+  "homepage": "https://github.com/NMN-stack/TS#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
