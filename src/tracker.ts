@@ -1,4 +1,5 @@
 import * as readline from "node:readline/promises";
+import * as fs from "node:fs";
 
 type Expense = {
     name: string;
@@ -23,6 +24,11 @@ let expense: Expense[] = [
         category: "data"
     }
 ]
+
+// if a saved file exists, use it instead of the sample list
+if (fs.existsSync("expenses.json")) {
+    expense = JSON.parse(fs.readFileSync("expenses.json", "utf-8"));
+}
 
 //Adds up the amount of every expense
 function calculateTotalExpenses(list: Expense[]): number {
@@ -52,7 +58,6 @@ function getTotalByCategory(list : Expense[], category : Expense["category"]): n
 function addExpense(list: Expense[], newExpense: Expense): void {
     list.push(newExpense);
 }
-addExpense(expense, { name: "snacks", amount: 5.00, category: "food" });
 
 console.log("New Total Expenses: " + calculateTotalExpenses(expense)); // Output: 33.00
 console.log("Food: " + getTotalByCategory(expense, "food")); // Output: 20.50
@@ -77,6 +82,7 @@ async function askForExpense() {
     //only add if the price and category make sense
     if (amount > 0 && (category === "food" || category === "transportation" || category === "data")) {
         addExpense(expense, { name: name, amount: amount, category: category as Expense["category"] });
+        fs.writeFileSync("expenses.json", JSON.stringify(expense, null, 2));
         console.log("New Total Expenses: " + calculateTotalExpenses(expense));
     } else {
         console.log("Invalid expense details. Please check the price and category.");
@@ -85,3 +91,5 @@ async function askForExpense() {
 }
 
 askForExpense();
+
+//remembering your expenses
